@@ -48,10 +48,11 @@
 
 ### Procfile
 ```
-web: gunicorn app:app
+web: PYTHONPATH=. gunicorn heart_mirror.app:app
 ```
 - 告诉Railway使用gunicorn作为WSGI服务器启动应用
-- `app:app`表示从app模块中导入app对象
+- `heart_mirror.app:app`表示从heart_mirror包的app模块中导入app对象
+- 注意：应用代码使用裸导入（如 `from models import ...`），启动时工作目录需为 `heart_mirror/`，或将 `heart_mirror/` 加入 PYTHONPATH（例如 `PYTHONPATH=.:heart_mirror`），否则会报 ModuleNotFoundError
 
 ### requirements.txt
 ```
@@ -61,18 +62,20 @@ Flask-JWT-Extended==4.7.1
 Werkzeug==3.1.8
 PyJWT==2.12.1
 gunicorn==21.2.0
+python-dotenv==1.0.0
+bcrypt==4.0.1
 ```
-- 列出项目所需的Python依赖
+- 列出项目所需的Python依赖（以仓库根目录 requirements.txt 为准）
 
 ### .env
 ```
 # JWT配置
-JWT_SECRET_KEY=your-jwt-secret-key-change-in-production
+JWT_SECRET_KEY=<请设置随机字符串>
 JWT_ACCESS_TOKEN_EXPIRES=7200
 
 # 管理员配置
 ADMIN_USERNAME=admin
-ADMIN_PASSWORD=Admin@123
+ADMIN_PASSWORD=<请设置强密码>
 
 # 数据库配置
 DB_PATH=database/heart_mirror.db
@@ -82,7 +85,7 @@ FLASK_ENV=production
 FLASK_DEBUG=False
 ```
 - 环境变量配置
-- 在生产环境中，建议修改JWT_SECRET_KEY为更安全的值
+- 在生产环境中，JWT_SECRET_KEY 与 ADMIN_PASSWORD 必须通过环境变量设置随机强值，不要使用代码内置的兜底默认值
 
 ## 故障排查
 

@@ -2354,7 +2354,7 @@ function initAnchorFeature() {
                                 },
                                 body: JSON.stringify({
                                     account_number: accountNumber,
-                                    password: 'any_password' // 受限管理员不需要密码
+                                    password: 'no-password-required' // 受限管理员不需要密码
                                 })
                             });
                             

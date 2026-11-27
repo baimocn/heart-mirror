@@ -74,7 +74,7 @@ curl -I http://localhost/api/stats
 - **修复**：CN 应给出修改 `heart_mirror.service` 文件的指令，添加：
   ```ini
   Environment="SECRET_KEY=your-strong-secret-key"
-  Environment="ADMIN_PASSWORD=admin123"   # 按需修改
+  Environment="ADMIN_PASSWORD=<请设置强密码>"   # 按需修改
   ```
 - 然后 `systemctl daemon-reload && systemctl restart heart_mirror`。
 

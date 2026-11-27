@@ -402,7 +402,7 @@
     <div class="container">
         <header>
             <h1>📝 题库管理</h1>
-            <a href="/admin?password=admin123" class="back-btn">返回管理面板</a>
+            <a href="/admin" class="back-btn">返回管理面板</a>
         </header>
 
         <div class="action-bar">
@@ -549,7 +549,7 @@
             document.getElementById('modalTitle').textContent = '编辑题目';
             
             try {
-                const response = await fetch(`/api/questions/${questionId}?password=admin123`);
+                const response = await fetch(`/api/questions/${questionId}`);
                 const question = await response.json();
                 
                 document.getElementById('questionId').value = question.id;
@@ -696,14 +696,14 @@
                 if (id) {
                     // 更新题目
                     questionData.id = parseInt(id);
-                    response = await fetch(`/api/questions/${id}?password=admin123`, {
+                    response = await fetch(`/api/questions/${id}`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(questionData)
                     });
                 } else {
                     // 添加题目
-                    response = await fetch('/api/questions?password=admin123', {
+                    response = await fetch('/api/questions', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(questionData)
@@ -731,7 +731,7 @@
             }
             
             try {
-                const response = await fetch(`/api/questions/${questionId}?password=admin123`, {
+                const response = await fetch(`/api/questions/${questionId}`, {
                     method: 'DELETE'
                 });
                 

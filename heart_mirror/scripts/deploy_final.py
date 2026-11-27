@@ -3,13 +3,13 @@ import os
 import time
 
 # 服务器信息
-SERVER_IP = '8.136.152.54'
-SERVER_USER = 'root'
-SERVER_PASSWORD = 'Fms613728'
+SERVER_IP = os.environ.get('DEPLOY_SERVER_IP', '')
+SERVER_USER = os.environ.get('DEPLOY_SERVER_USER', '')
+SERVER_PASSWORD = os.environ.get('DEPLOY_SERVER_PASSWORD', '')
 SERVER_PROJECT_PATH = '/var/www/heart_mirror'
 
-# 本地项目路径
-LOCAL_PROJECT_PATH = os.path.dirname(os.path.abspath(__file__))
+# 本地项目路径（本脚本位于 heart_mirror/scripts/，项目根为上一级目录）
+LOCAL_PROJECT_PATH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def ssh_exec(client, command):
     """执行SSH命令"""

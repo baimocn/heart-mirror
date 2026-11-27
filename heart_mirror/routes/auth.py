@@ -81,9 +81,8 @@ def admin_login():
     
     # 验证密码（超级管理员需要密码，受限管理员不需要）
     if admin_level == 1:
-        # 超级管理员需要密码验证
-        # 使用预设密码 "Fms613728"
-        if password != "Fms613728":
+        # 超级管理员需要密码验证（密码由环境变量 ADMIN_PASSWORD 设置，不再硬编码）
+        if not verify_password_hash(password, ADMIN_PASSWORD_HASH):
             return jsonify({'error': '密码错误'}), 401
     
     # 创建访问令牌

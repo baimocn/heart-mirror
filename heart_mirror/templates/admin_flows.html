@@ -379,7 +379,7 @@
     <div class="container">
         <header>
             <h1>💰 善款流向管理</h1>
-            <a href="/admin?password=admin123" class="back-btn">返回管理面板</a>
+            <a href="/admin" class="back-btn">返回管理面板</a>
         </header>
 
         <div class="action-bar">
@@ -531,7 +531,7 @@
             document.getElementById('modalTitle').textContent = '编辑善款流向记录';
             
             try {
-                const response = await fetch(`/api/flows/${flowId}?password=admin123`);
+                const response = await fetch(`/api/flows/${flowId}`);
                 const flow = await response.json();
                 
                 document.getElementById('flowId').value = flow.id;
@@ -620,14 +620,14 @@
                 let response;
                 if (id) {
                     // 更新记录
-                    response = await fetch(`/api/flows/${id}?password=admin123`, {
+                    response = await fetch(`/api/flows/${id}`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(flowData)
                     });
                 } else {
                     // 添加记录
-                    response = await fetch('/api/flows?password=admin123', {
+                    response = await fetch('/api/flows', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(flowData)
@@ -655,7 +655,7 @@
             }
             
             try {
-                const response = await fetch(`/api/flows/${flowId}?password=admin123`, {
+                const response = await fetch(`/api/flows/${flowId}`, {
                     method: 'DELETE'
                 });
                 

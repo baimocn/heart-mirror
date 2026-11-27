@@ -1,7 +1,7 @@
 import sqlite3
 import os
 
-db_path = os.path.join(os.path.dirname(__file__), 'database', 'heart_mirror.db')
+db_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'database', 'heart_mirror.db')
 
 # 连接数据库
 conn = sqlite3.connect(db_path)

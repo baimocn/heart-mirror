@@ -1,12 +1,15 @@
 import sqlite3
 import os
+import sys
+
+# 本脚本位于 heart_mirror/scripts/，将应用包目录加入模块搜索路径
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # 导入init_db函数和sqlite3
 from models import init_db
-import sqlite3
 
 # 手动添加account_number列
-db_path = os.path.join(os.path.dirname(__file__), 'database', 'heart_mirror.db')
+db_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'database', 'heart_mirror.db')
 conn = sqlite3.connect(db_path)
 c = conn.cursor()
 try:
@@ -21,7 +24,7 @@ finally:
 # 初始化数据库
 init_db()
 
-db_path = os.path.join(os.path.dirname(__file__), 'database', 'heart_mirror.db')
+db_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'database', 'heart_mirror.db')
 
 # 连接数据库
 conn = sqlite3.connect(db_path)

@@ -22,6 +22,8 @@ app = Flask(__name__)
 CORS(app)
 
 # JWT配置
+if 'JWT_SECRET_KEY' not in os.environ:
+    print("警告: 未设置环境变量 JWT_SECRET_KEY，正在使用内置占位密钥，生产环境请务必设置随机密钥")
 app.config['JWT_SECRET_KEY'] = os.environ.get('JWT_SECRET_KEY', 'your-secret-key-change-in-production')
 app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(
     seconds=int(os.environ.get('JWT_ACCESS_TOKEN_EXPIRES', 7200))
@@ -59,6 +61,8 @@ def validate_password_complexity(password):
 def get_admin_password_hash():
     """获取管理员密码哈希"""
     # 从环境变量读取密码，如果没有则使用默认密码
+    if 'ADMIN_PASSWORD' not in os.environ:
+        print("警告: 未设置环境变量 ADMIN_PASSWORD，正在使用内置默认密码，生产环境请务必设置强密码")
     admin_password = os.environ.get('ADMIN_PASSWORD', 'Admin@123')
     # 验证密码复杂度
     is_valid, message = validate_password_complexity(admin_password)

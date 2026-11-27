@@ -417,7 +417,7 @@
     <div class="container">
         <header>
             <h1>📦 善款批次管理</h1>
-            <a href="/admin?password=admin123" class="back-btn">返回管理面板</a>
+            <a href="/admin" class="back-btn">返回管理面板</a>
         </header>
 
         <div class="action-bar">
@@ -608,7 +608,7 @@
             document.getElementById('modalTitle').textContent = '编辑善款批次';
             
             try {
-                const response = await fetch(`/api/batches/${batchId}?password=admin123`);
+                const response = await fetch(`/api/batches/${batchId}`);
                 const batch = await response.json();
                 
                 document.getElementById('batchId').value = batch.batch_id;
@@ -700,14 +700,14 @@
                 let response;
                 if (batchId) {
                     // 更新批次
-                    response = await fetch(`/api/batches/${batchId}?password=admin123`, {
+                    response = await fetch(`/api/batches/${batchId}`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(batchData)
                     });
                 } else {
                     // 添加批次
-                    response = await fetch('/api/batches?password=admin123', {
+                    response = await fetch('/api/batches', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(batchData)
@@ -731,7 +731,7 @@
         // 更新批次金额
         async function updateBatchAmount(batchId) {
             try {
-                const response = await fetch(`/api/batches/${batchId}/update_amount?password=admin123`);
+                const response = await fetch(`/api/batches/${batchId}/update_amount`);
                 if (response.ok) {
                     await loadBatches();
                     alert('金额更新成功');
@@ -752,7 +752,7 @@
             }
             
             try {
-                const response = await fetch(`/api/batches/${batchId}?password=admin123`, {
+                const response = await fetch(`/api/batches/${batchId}`, {
                     method: 'DELETE'
                 });
                 
